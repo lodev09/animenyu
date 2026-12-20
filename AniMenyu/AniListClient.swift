@@ -41,6 +41,7 @@ struct AniListClient {
               title { userPreferred }
               coverImage { extraLarge large }
               nextAiringEpisode { episode airingAt }
+              endDate { year month }
             }
           }
         }
@@ -80,7 +81,9 @@ struct AniListClient {
                     episodes: media.episodes,
                     nextEpisode: media.nextAiringEpisode?.episode,
                     airingAt: media.nextAiringEpisode.map { Date(timeIntervalSince1970: TimeInterval($0.airingAt)) },
-                    isReleasing: media.status == "RELEASING"
+                    isReleasing: media.status == "RELEASING",
+                    endYear: media.endDate?.year,
+                    endMonth: media.endDate?.month
                 )
             ))
         }
