@@ -17,8 +17,8 @@ final class AniListStore: ObservableObject {
 
     var isAuthenticated: Bool { token != nil }
 
-    var airingEntries: [AnimeEntry] { entries.filter(\.media.isReleasing) }
-    var pastEntries: [AnimeEntry] { entries.filter { !$0.media.isReleasing } }
+    var airingEntries: [AnimeEntry] { entries.filter(\.media.isInCurrentSeason) }
+    var pastEntries: [AnimeEntry] { entries.filter { !$0.media.isInCurrentSeason } }
     var trackedPastEntries: [AnimeEntry] { pastEntries.filter(isTracked) }
 
     private static let trackedKey = "trackedMediaIDs"

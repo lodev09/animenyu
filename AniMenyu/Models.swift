@@ -31,6 +31,16 @@ struct Media: Equatable {
     let nextEpisode: Int?
     let airingAt: Date?
     let isReleasing: Bool
+    let endYear: Int?
+    let endMonth: Int?
+
+    /// Releasing, or finished during the current season (Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec).
+    var isInCurrentSeason: Bool {
+        if isReleasing { return true }
+        guard let endYear, let endMonth else { return false }
+        let now = Calendar.current.dateComponents([.year, .month], from: .now)
+        return endYear == now.year && (endMonth - 1) / 3 == (now.month! - 1) / 3
+    }
 }
 
 /// User-defined link for a title (stream site, download, etc.).
@@ -101,11 +111,13 @@ struct ListPayload: Decodable {
         let seasonYear: Int?
         let episodes: Int?
         let nextAiringEpisode: Airing?
+        let endDate: FuzzyDate?
     }
 
     struct Title: Decodable { let userPreferred: String }
     struct Cover: Decodable { let extraLarge: String?; let large: String? }
     struct Airing: Decodable { let episode: Int; let airingAt: Int }
+    struct FuzzyDate: Decodable { let year: Int?; let month: Int? }
 }
 
 struct SavePayload: Decodable {
